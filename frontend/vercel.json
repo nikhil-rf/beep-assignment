@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/jobs",
+      "destination": "https://beep-assignment-2zfs.onrender.com/jobs"
+    }
+  ]
+}

@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react'
 
-const apiBaseUrl = import.meta.env.PROD
-  ? (import.meta.env.VITE_BACKEND_API_URL || '').replace(/\/+$/, '')
-  : ''
-
 function JobCard({ job }) {
   return (
     <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-slate-300">
@@ -54,7 +50,7 @@ export default function App() {
     if (query.trim()) params.set('q', query.trim())
 
     const qs = params.toString()
-    const url = `${apiBaseUrl}/jobs${qs ? `?${qs}` : ''}`
+    const url = qs ? `/jobs?${qs}` : '/jobs'
 
     fetch(url, { signal: controller.signal })
       .then((res) => {
