@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     server: {
       proxy: {
-        '/jobs': env.BACKEND_API_URL,
+        '/jobs': env.VITE_BACKEND_API_URL,
       },
     },
   }
