@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { jobsUrl } from './api'
 
 function JobCard({ job }) {
   return (
@@ -45,14 +46,8 @@ export default function App() {
 
   useEffect(() => {
     const controller = new AbortController()
-    const params = new URLSearchParams()
-    if (city) params.set('city', city)
-    if (query.trim()) params.set('q', query.trim())
 
-    const qs = params.toString()
-    const url = qs ? `/jobs?${qs}` : '/jobs'
-
-    fetch(url, { signal: controller.signal })
+    fetch(jobsUrl(city, query), { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`Failed to load jobs (${res.status})`)
         return res.json()
